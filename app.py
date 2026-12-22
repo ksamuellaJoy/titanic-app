@@ -7,7 +7,7 @@ import joblib
 
 # judulnyaaa
 
-st.set_page_config(page_title="Titanic Survival", page_icon="🚢",
+st.set_page_config(page_title="Titanic Survival", page_icon="🧭",
                    layout="wide")
 st.title("Titanic Survival App")
 st.write("Explore the Titanic passenger data, then predict whether someone survived.")
@@ -25,15 +25,15 @@ df = load_data()
 st.write("**Titanic passenger data**")
 st.dataframe(df, hide_index=True, height=250)
 
-COLORS = {"male": "#cfe8ff", "female": "#ffd6e7", #biar cantik
-          "✅": "#d4f4dd", "❌": "#ffd9d6"}
+COLORS = {"male": "#dde6ee", "female": "#f2e1e1", #biar cantik
+          "✓": "#e0e9dc", "✗": "#ecdad3"}
 
 
 def color_cell(value):
     return f"background-color: {COLORS[value]}; color: black"
 
 
-table = df.assign(Survived=df["Survived"].map({1: "✅", 0: "❌"})) #easy to read
+table = df.assign(Survived=df["Survived"].map({1: "✓", 0: "✗"})) #easy to read
 styled = (table.style
           .map(color_cell, subset=["Sex", "Survived"])
           .format({"Age": "{:g}", "Fare": "{:.2f}"}, na_rep="-"))
@@ -59,7 +59,7 @@ tab_sex, tab_class = st.tabs(["Survival by sex", "Survival by class"])
 
 with tab_sex:
     rate = df.groupby("Sex")["Survived"].mean()
-    st.plotly_chart(px.bar(rate.reset_index(), x="Sex", y="Survived"))
+    st.plotly_chart(px.bar(rate.reset_index(), x="Sex", y="Survived",color_discrete_sequence=["#1b2f4e"]))
     explain(why="To compare the survival rates of men and women.",
             what=f"{rate['female']:.0%} of women survived, "
                  f"compared with {rate['male']:.0%} of men.",
@@ -67,7 +67,7 @@ with tab_sex:
 
 with tab_class:
     rate = df.groupby("Pclass")["Survived"].mean()
-    st.plotly_chart(px.bar(rate.reset_index(), x="Pclass", y="Survived"))
+    st.plotly_chart(px.bar(rate.reset_index(), x="Pclass", y="Survived", color_discrete_sequence=["#1b2f4e"]))
     explain(why="To see whether ticket class is related to survival.",
             what=f"1st class: {rate[1]:.0%} survived, "
                  f"3rd class: {rate[3]:.0%}.",
