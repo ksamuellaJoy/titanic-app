@@ -10,7 +10,7 @@ import joblib
 st.set_page_config(page_title="Titanic Survival", page_icon="🚢",
                    layout="wide")
 st.title("Titanic Survival App")
-st.write("Explore data penumpang Titanic, lalu prediksi apakah seseorang selamat.")
+st.write("Explore the Titanic passenger data, then predict whether someone survived.")
 st.write("Made by Kezia Samuella Joyceline 1076022510024 for Data Science project.")
 
 HERE = Path(__file__).parent
@@ -22,7 +22,7 @@ def load_data():
 
 
 df = load_data()
-st.write("Data penumpang Titanic:")
+st.write("**Titanic passenger data**")
 st.dataframe(df, hide_index=True, height=250)
 
 COLORS = {"male": "#cfe8ff", "female": "#ffd6e7", #biar cantik
@@ -38,7 +38,7 @@ styled = (table.style
           .map(color_cell, subset=["Sex", "Survived"])
           .format({"Age": "{:g}", "Fare": "{:.2f}"}, na_rep="-"))
 
-st.write("**Versi easy to read**")
+st.write("**Easy-to-read version**")
 st.dataframe(styled, hide_index=True, height=250)
 
 # metric n chart
@@ -60,21 +60,21 @@ tab_sex, tab_class = st.tabs(["Survival by sex", "Survival by class"])
 with tab_sex:
     rate = df.groupby("Sex")["Survived"].mean()
     st.plotly_chart(px.bar(rate.reset_index(), x="Sex", y="Survived"))
-    explain(why="Membandingkan peluang selamat laki-laki dan perempuan.",
-            what=f"Perempuan {rate['female']:.0%} selamat, "
-                 f"laki-laki {rate['male']:.0%}.",
-            so_what="Sex kemungkinan jadi fitur penting untuk model.")
+    explain(why="To compare the survival rates of men and women.",
+            what=f"{rate['female']:.0%} of women survived, "
+                 f"compared with {rate['male']:.0%} of men.",
+            so_what="Sex is likely an important feature for the model.")
 
 with tab_class:
     rate = df.groupby("Pclass")["Survived"].mean()
     st.plotly_chart(px.bar(rate.reset_index(), x="Pclass", y="Survived"))
-    explain(why="Melihat apakah kelas tiket berhubungan dengan keselamatan.",
-            what=f"Kelas 1: {rate[1]:.0%} selamat, "
-                 f"kelas 3: {rate[3]:.0%}.",
-            so_what="Pclass layak dipakai sebagai fitur.")
+    explain(why="To see whether ticket class is related to survival.",
+            what=f"1st class: {rate[1]:.0%} survived, "
+                 f"3rd class: {rate[3]:.0%}.",
+            so_what="Pclass is worth using as a feature.")
 
 #form prediksi 
-st.header("Prediksi keselamatan")
+st.header("Survival prediction")
 
 
 @st.cache_resource  # model cukup di-load sekali
@@ -86,20 +86,20 @@ model = load_model()
 
 with st.form("predict_form"):
     left, right = st.columns(2)
-    pclass = left.selectbox("Kelas tiket", [1, 2, 3], index=None)
-    sex = right.selectbox("Jenis kelamin", ["female", "male"], index=None)
-    age = left.number_input("Umur (tahun)", min_value=0.0,
+    pclass = left.selectbox("Ticket class", [1, 2, 3], index=None)
+    sex = right.selectbox("Sex", ["female", "male"], index=None)
+    age = left.number_input("Age (years)", min_value=0.0,
                             max_value=100.0, value=None, step=1.0, format="%g")
-    fare = right.number_input("Harga tiket (pound)", min_value=0.0,
+    fare = right.number_input("Ticket fare (pounds)", min_value=0.0,
                               value=None)
-    sibsp = left.number_input("Jumlah saudara/pasangan di kapal",
+    sibsp = left.number_input("Number of siblings/spouses aboard",
                               min_value=0, value=None, step=1)
-    parch = right.number_input("Jumlah orang tua/anak di kapal",
+    parch = right.number_input("Number of parents/children aboard",
                                min_value=0, value=None, step=1)
     embarked = left.selectbox(
-        "Pelabuhan naik", ["C", "Q", "S"], index=None,
+        "Port of embarkation", ["C", "Q", "S"], index=None,
         help="C = Cherbourg, Q = Queenstown, S = Southampton")
-    submitted = st.form_submit_button("Prediksi")
+    submitted = st.form_submit_button("Predict")
 
 if submitted:
     values = {"Pclass": pclass, "Sex": sex, "Age": age, "SibSp": sibsp,
@@ -117,4 +117,4 @@ if submitted:
             st.success("Survived!")
         else:
             st.warning("Did not survive.")
-        st.write(f"Perkiraan peluang selamat menurut model: {chance:.0%}")
+        st.write(f"Estimated chance of survival: {chance:.0%}")
