@@ -22,8 +22,24 @@ def load_data():
 
 
 df = load_data()
+st.write("Data penumpang Titanic:")
 st.dataframe(df, hide_index=True, height=250)
 
+COLORS = {"male": "#cfe8ff", "female": "#ffd6e7",
+          "✅": "#d4f4dd", "❌": "#ffd9d6"}
+
+
+def color_cell(value):
+    return f"background-color: {COLORS[value]}; color: black"
+
+
+table = df.assign(Survived=df["Survived"].map({1: "✅", 0: "❌"}))
+styled = (table.style
+          .map(color_cell, subset=["Sex", "Survived"])
+          .format({"Age": "{:g}", "Fare": "{:.2f}"}, na_rep="-"))
+
+st.write("**Versi easy to read**")
+st.dataframe(styled, hide_index=True, height=250)
 # ---- Step 2: metric dan chart --------------------------------------
 
 col1, col2, col3 = st.columns(3)
