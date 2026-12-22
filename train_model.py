@@ -13,11 +13,10 @@ df = pd.read_csv(HERE / "data" / "train.csv")
 X = df[FEATURES]
 y = df["Survived"]
 
-# stratify: proporsi selamat di train dan test sama
 X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.2, stratify=y, random_state=42)
 
-# isi data kosong pakai nilai dari data train saja
+
 fill = {"Age": X_train["Age"].median(),
         "Embarked": X_train["Embarked"].mode()[0]}
 X_train = pd.get_dummies(X_train.fillna(fill), dtype=int)

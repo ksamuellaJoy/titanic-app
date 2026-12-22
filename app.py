@@ -5,18 +5,18 @@ import plotly.express as px
 import streamlit as st
 import joblib
 
-# ---- Step 1: judul dan data ----------------------------------------
+# judulnyaaa
 
 st.set_page_config(page_title="Titanic Survival", page_icon="🚢",
                    layout="wide")
 st.title("Titanic Survival App")
 st.write("Explore data penumpang Titanic, lalu prediksi apakah seseorang selamat.")
-st.write("Made by Kezia Samuella Joyceline 10776022510024 for Data Science project.")
+st.write("Made by Kezia Samuella Joyceline 1076022510024 for Data Science project.")
 
 HERE = Path(__file__).parent
 
 
-@st.cache_data  # CSV cukup dibaca sekali, tidak tiap rerun
+@st.cache_data  #csv bc 1x
 def load_data():
     return pd.read_csv(HERE / "data" / "train.csv")
 
@@ -25,7 +25,7 @@ df = load_data()
 st.write("Data penumpang Titanic:")
 st.dataframe(df, hide_index=True, height=250)
 
-COLORS = {"male": "#cfe8ff", "female": "#ffd6e7",
+COLORS = {"male": "#cfe8ff", "female": "#ffd6e7", #biar cantik
           "✅": "#d4f4dd", "❌": "#ffd9d6"}
 
 
@@ -33,14 +33,15 @@ def color_cell(value):
     return f"background-color: {COLORS[value]}; color: black"
 
 
-table = df.assign(Survived=df["Survived"].map({1: "✅", 0: "❌"}))
+table = df.assign(Survived=df["Survived"].map({1: "✅", 0: "❌"})) #easy to read
 styled = (table.style
           .map(color_cell, subset=["Sex", "Survived"])
           .format({"Age": "{:g}", "Fare": "{:.2f}"}, na_rep="-"))
 
 st.write("**Versi easy to read**")
 st.dataframe(styled, hide_index=True, height=250)
-# ---- Step 2: metric dan chart --------------------------------------
+
+# metric n chart
 
 col1, col2, col3 = st.columns(3)
 col1.metric("Passengers", len(df))
@@ -72,8 +73,7 @@ with tab_class:
                  f"kelas 3: {rate[3]:.0%}.",
             so_what="Pclass layak dipakai sebagai fitur.")
 
-# ---- Step 4: form prediksi -----------------------------------------
-
+#form prediksi 
 st.header("Prediksi keselamatan")
 
 
