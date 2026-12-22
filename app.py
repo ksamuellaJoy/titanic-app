@@ -9,8 +9,9 @@ import joblib
 
 st.set_page_config(page_title="Titanic Survival", page_icon="🚢",
                    layout="wide")
-st.title("Titanic Survival App 🚢")
+st.title("Titanic Survival App")
 st.write("Explore data penumpang Titanic, lalu prediksi apakah seseorang selamat.")
+st.write("Made by Kezia Samuella Joyceline 10776022510024 for Data Science project.")
 
 HERE = Path(__file__).parent
 
@@ -72,7 +73,7 @@ with st.form("predict_form"):
     pclass = left.selectbox("Kelas tiket", [1, 2, 3], index=None)
     sex = right.selectbox("Jenis kelamin", ["female", "male"], index=None)
     age = left.number_input("Umur (tahun)", min_value=0.0,
-                            max_value=100.0, value=None)
+                            max_value=100.0, value=None, step=1.0, format="%g")
     fare = right.number_input("Harga tiket (pound)", min_value=0.0,
                               value=None)
     sibsp = left.number_input("Jumlah saudara/pasangan di kapal",
@@ -96,5 +97,8 @@ if submitted:
                               fill_value=0)
         result = model.predict(X_new)[0]
         chance = model.predict_proba(X_new)[0][1]  # bonus
-        st.success("Survived" if result == 1 else "Did not survive")
+        if result == 1:
+            st.success("Survived!")
+        else:
+            st.warning("Did not survive.")
         st.write(f"Perkiraan peluang selamat menurut model: {chance:.0%}")
